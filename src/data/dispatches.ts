@@ -1,4 +1,5 @@
 import roomsImg from '../assets/rooms.png';
+import architectureImg from '../assets/architecture.png';
 
 export type NewsCategory = 'announcement' | 'devlog' | 'design' | 'tech';
 export type NewsCategoryLabel = 'Announcement' | 'Devlog' | 'Design Diary' | 'Tech';
@@ -24,12 +25,97 @@ export interface Dispatch {
   featured?: boolean;
   href: string;
   author?: string;
+  // Closing word above the author's name. Defaults to "Cheers,".
+  signoff?: string;
   // Link-preview image for social sites: a 1200x630 file under public/og/.
   ogImage?: string;
   body: DispatchBlock[];
 }
 
 export const dispatches: Dispatch[] = [
+  {
+    id: 'code-architecture-of-mind-your-stay',
+    title: 'How I built the code architecture of Mind Your Stay',
+    category: 'Tech',
+    categoryKey: 'tech',
+    publishedAt: '2026-11-15T16:12:00+04:00',
+    readTime: '3 min',
+    excerpt:
+      'Skills, dialogue, days, saves, rooms, inventory: how Mind Your Stay keeps its systems apart as modules, and how they talk to each other in Unity.',
+    image: architectureImg,
+    href: '/news/code-architecture-of-mind-your-stay',
+    author: 'Turkhan from the Massive Dreamers team!',
+    signoff: 'Best,',
+    ogImage: '/og/code-architecture.jpg',
+    body: [
+      { type: 'p', text: 'Hi, everyone! The developer of Mind Your Stay here.' },
+      {
+        type: 'p',
+        text: 'I’d like to talk about the technical side of making our game. And in doing so, I’ll try to appeal to everyone, and make this an interesting read for major code nerds and those who are new to coding.',
+      },
+      { type: 'p', text: 'Let’s get going.' },
+      {
+        type: 'p',
+        text: 'So...you can’t just start coding a narrative point&click puzzle game and hope that everything will work. You need a system that is easy to modify, change, add to or subtract from. And if my experience from working in development has taught me one thing, it would be the importance of “microservice”, AKA Modular Systems.',
+      },
+      { type: 'p', text: 'Let me explain this with examples from our game.' },
+      { type: 'p', text: 'Mind Your Stay has:' },
+      {
+        type: 'list',
+        items: [
+          'Skills system',
+          'Dialogue system',
+          'Day system (the game plays on a daily basis, like Papers, Please)',
+          'Save system',
+          'Room system (you’re managing a hotel full of rooms)',
+          'Inventory system etc.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'As you can see, these are completely unrelated systems, therefore, writing all their code in a single place would be, to put it mildly, chaotic.',
+      },
+      {
+        type: 'p',
+        text: 'That’s why, at the start, I had to think about the different systems and how to separate them. Only then did I start coding. (You should also bear in mind that AI tools won’t give you these systems up front. They’ll just write code that works without thinking about how to modulate them).',
+      },
+      {
+        type: 'p',
+        text: 'This way, I have systems that do only their own thing, and then communicate with other systems when necessary. For example: the ‘Skill system’ asks the ‘Inventory system’, “Hey, can we put +1 on this skill? We need a magical orb for it.” And the ‘Inventory system’ goes, “Nah, no magical orbs here.” So, the said skill does not get the +1.',
+      },
+      {
+        type: 'p',
+        text: 'And to locate these modules, and connect them, I use a Service Locator and a GameStateManager. Service Locator, well, locates the services - modules - , and GameStateManager controls them based on the state of the game.',
+      },
+      {
+        type: 'image',
+        src: architectureImg,
+        alt: 'Diagram of the Mind Your Stay architecture: scenes, game orchestration, feature modules, service locator and event channels, and the data layer',
+        caption: 'The architecture of Mind Your Stay: feature modules, and the shared layer that connects them.',
+      },
+      {
+        type: 'p',
+        text: 'In Unity - that’s what I am using for Mind Your Stay - I use Event System for connecting different modules, and Injection system for connections within a single module. This approach may create loose / tight couples. Basically a module can work without any other modules (loose), or be completely dependent on them (tight). But so far everything is working just fine.',
+      },
+      {
+        type: 'p',
+        text: 'I’d like to finish by saying that the modular approach will enable you to code an entire indie game. The bigger the game, the more modules you’ll have to deal with.',
+      },
+      {
+        type: 'p',
+        text: 'In my next entries, I’ll talk about how we use Articy Draft (a fantastic dialogue writing tool) and Unity to bring our writer’s words to life. But that’s it from me now.',
+      },
+      {
+        type: 'p',
+        text: 'We’ll be more than pleased to take all of these ideas into consideration.',
+      },
+      { type: 'button', label: 'We are open for feedbacks', to: '/contact' },
+      {
+        type: 'p',
+        text: 'And, one last thing…you can wishlist Mind Your Stay right now, and follow the page for more updates.',
+      },
+    ],
+  },
   {
     id: 'regular-npc-in-a-disco-like',
     title: 'What if you were a regular NPC in a Disco-like?',

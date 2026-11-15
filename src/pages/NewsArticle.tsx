@@ -93,7 +93,7 @@ export default function NewsArticle() {
 
             {article.author && (
               <p className="article-signoff">
-                Cheers,
+                {article.signoff ?? 'Cheers,'}
                 <br />
                 {article.author}
               </p>
