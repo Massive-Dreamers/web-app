@@ -67,9 +67,9 @@ export function localizeDispatch(d: Dispatch, lang: Lang): LocalizedDispatch {
 export const dispatches: Dispatch[] = [
   {
     id: 'making-games-in-the-age-of-ai',
-    title: 'Making games in the age of AI: an indie dev’s take',
-    category: 'Devlog',
-    categoryKey: 'devlog',
+    title: 'I keep seeing games made with AI',
+    category: 'Tech',
+    categoryKey: 'tech',
     publishedAt: '2026-12-14T10:15:00+04:00',
     readTime: '3 min',
     excerpt:
