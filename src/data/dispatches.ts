@@ -45,6 +45,8 @@ export const dispatches: Dispatch[] = [
       'Better AI tools mean more games, made cheaper and faster. Four principles that still matter, whatever tool you’re using, from someone who’s been trying to make games for six years.',
     image: lobbyImg,
     href: '/news/making-games-in-the-age-of-ai',
+    author: 'Turkhan from the Massive Dreamers team!',
+    signoff: 'Best,',
     ogImage: '/og/mind-your-stay.jpg',
     body: [
       {
