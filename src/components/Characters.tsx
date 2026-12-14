@@ -1,36 +1,24 @@
 import { motion } from 'framer-motion';
+import { useI18n } from '../i18n';
 import '../styles/Characters.css';
 
-const characters = [
-  {
-    id: '01',
-    name: 'Sara Walker',
-    role: 'Professional Companion',
-    desc: 'Sara Walker is a “professional companion”. A lost soul, amidst the vast ocean of strangers.',
-    image: '/Sprites/Characters/Laura_Walker.png'
-  },
-  {
-    id: '02',
-    name: 'Mark Brown',
-    role: 'Previous Receptionist',
-    desc: 'The previous receptionist of Safe Haven who has gone missing. Might his disappearance be related to a deeper narrative? Only time will tell.',
-    image: '/Sprites/Characters/Mark_Brown.png'
-  },
-  {
-    id: '03',
-    name: 'Bob the Cheetah',
-    role: 'Benefactor',
-    desc: 'This guy knows people. And he seems to be quite the benefactor. But is there anything more to his facade…',
-    image: '/Sprites/Characters/Bob_the_Cheetah.png'
-  }
+// Role and description for each character live in the dictionaries (game.cast),
+// in this order.
+const cast = [
+  { id: '01', name: 'Sara Walker', image: '/Sprites/Characters/Laura_Walker.png' },
+  { id: '02', name: 'Mark Brown', image: '/Sprites/Characters/Mark_Brown.png' },
+  { id: '03', name: 'Bob the Cheetah', image: '/Sprites/Characters/Bob_the_Cheetah.png' },
 ];
 
 export default function Characters() {
+  const { t } = useI18n();
+  const characters = cast.map((char, i) => ({ ...char, ...t.game.cast[i] }));
+
   return (
     <section className="characters-section" id="characters">
       
       <div className="characters-header">
-        <h2>The Cast of Safe Haven</h2>
+        <h2>{t.game.castTitle}</h2>
       </div>
 
       <div className="characters-grid">

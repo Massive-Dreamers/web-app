@@ -351,6 +351,13 @@
   color: var(--text-main);
 }
 
+/* "Only in English for now", above an article with no Azerbaijani version. */
+.article-lang-note {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
 .article-cta {
   display: inline-flex;
   align-items: center;

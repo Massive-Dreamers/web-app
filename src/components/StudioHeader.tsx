@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import studioLogo from '../assets/studio_ship_transparent.png';
 import { STEAM_URL } from '../data/games';
+import { useI18n } from '../i18n';
+import LangSwitch from './LangSwitch';
 import '../styles/StudioHome.css';
 
 // Lightweight Social SVG Icons (exported for use across pages)
@@ -29,6 +31,7 @@ export const FacebookIcon = ({ size = 15 }: { size?: number }) => (
 
 export default function StudioHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const { t, to } = useI18n();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,34 +44,35 @@ export default function StudioHeader() {
   return (
     <header className={`studio-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="studio-header-container">
-        <Link to="/" className="studio-logo">
+        <Link to={to('/')} className="studio-logo">
           <img src={studioLogo} alt="Massive Dreamers" className="studio-header-logo-img" />
           <span>Massive Dreamers</span>
         </Link>
 
         <nav className="studio-nav">
-          <NavLink to="/games" className={({ isActive }) => isActive ? 'active' : ''}>
-            Games
+          <NavLink to={to('/games')} className={({ isActive }) => isActive ? 'active' : ''}>
+            {t.nav.games}
           </NavLink>
-          <NavLink to="/news" className={({ isActive }) => isActive ? 'active' : ''}>
-            Newswire
+          <NavLink to={to('/news')} className={({ isActive }) => isActive ? 'active' : ''}>
+            {t.nav.news}
           </NavLink>
-          <NavLink to="/about" className={({ isActive }) => isActive ? 'active' : ''}>
-            About
+          <NavLink to={to('/about')} className={({ isActive }) => isActive ? 'active' : ''}>
+            {t.nav.about}
           </NavLink>
-          <NavLink to="/contact" className={({ isActive }) => isActive ? 'active' : ''}>
-            Contact
+          <NavLink to={to('/contact')} className={({ isActive }) => isActive ? 'active' : ''}>
+            {t.nav.contact}
           </NavLink>
         </nav>
 
         <div className="studio-header-actions">
+          <LangSwitch />
           <a 
             href={STEAM_URL}
             target="_blank" 
             rel="noopener noreferrer" 
             className="studio-header-subscribe-btn"
           >
-            Wishlist
+            {t.nav.wishlist}
           </a>
         </div>
       </div>

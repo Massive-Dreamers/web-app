@@ -119,6 +119,7 @@
 .studio-header-actions {
   display: flex;
   align-items: center;
+  gap: 1.25rem;
 }
 
 .studio-header-subscribe-btn {
@@ -145,6 +146,41 @@
   opacity: 0.95;
   background: #ffffff;
   color: #000000;
+}
+
+/* Phones: the language switch has to fit between the logo and the button. */
+@media (max-width: 520px) {
+  .studio-logo {
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .studio-header-actions {
+    gap: 0.75rem;
+  }
+  .studio-header-subscribe-btn {
+    padding: 8px 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .studio-header,
+  .studio-header.scrolled {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .studio-logo {
+    font-size: 0.85rem;
+  }
+  .studio-header-subscribe-btn {
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 340px) {
+  .studio-logo span {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1593,6 +1629,13 @@
   overflow: hidden;
   line-height: 0.9;
   padding-bottom: 0.05em;
+}
+
+/* Azerbaijani capitals carry a dot above the cap height (İ): give the reveal
+   mask room for it, without moving the line. */
+:lang(az) > .home-hero-title-clip {
+  padding-top: 0.2em;
+  margin-top: -0.2em;
 }
 
 .home-hero-title-word {

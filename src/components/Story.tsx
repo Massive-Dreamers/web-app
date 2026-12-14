@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion';
+import { useI18n } from '../i18n';
 import '../styles/Story.css';
 
 export default function Story() {
+  const { t } = useI18n();
+
   return (
     <section className="story-section" id="story">
       <div className="story-content">
@@ -12,9 +15,7 @@ export default function Story() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Can revenge<br/>
-          wait for <span className="highlight-orange">five hundred</span><br/>
-          years?
+          {t.game.storyTitle}
         </motion.h2>
         
         <motion.p 
@@ -24,9 +25,9 @@ export default function Story() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          In this game, you will witness a revolution by locals aiming to drive conquerors out of their land. But why did they wait five hundred years to start the revolution? Did they plan this through generations, or was it merely a reaction to the growing violence by the conquerors?
+          {t.game.storyBody[0]}
           <br/><br/>
-          Take part in the story, listen to both sides, and try to uncover the truth behind all of this.
+          {t.game.storyBody[1]}
         </motion.p>
         
       </div>

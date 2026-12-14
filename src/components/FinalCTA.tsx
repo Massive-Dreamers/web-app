@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 import buildingsBg from '../assets/buildings.png';
 import { useNewsletterSignup } from '../hooks/useNewsletterSignup';
+import { useI18n } from '../i18n';
 import '../styles/FinalCTA.css';
 
 export default function FinalCTA() {
   const signup = useNewsletterSignup('final-cta');
+  const { t } = useI18n();
 
   return (
     <section className="final-cta-section" id="cta">
       {/* Background Buildings Art & Atmosphere */}
       <div className="final-cta-bg">
-        <img src={buildingsBg} alt="City Buildings" className="final-cta-bg-img" />
+        <img src={buildingsBg} alt={t.game.ctaBgAlt} className="final-cta-bg-img" />
         <div className="final-cta-vignette"></div>
       </div>
 
@@ -27,16 +29,16 @@ export default function FinalCTA() {
           </h1>
           
           <div className="cta-newsletter-wrapper">
-            <p className="cta-newsletter-text">Join the list and become part of this world.</p>
+            <p className="cta-newsletter-text">{t.game.ctaText}</p>
             <form className="cta-newsletter-form" onSubmit={signup.submit}>
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder={t.game.emailPlaceholder}
                 className="cta-newsletter-input"
                 value={signup.email}
                 onChange={(e) => signup.updateEmail(e.target.value)}
                 required
-                aria-label="Email address"
+                aria-label={t.common.emailAddress}
               />
               <input
                 type="text"
@@ -49,7 +51,7 @@ export default function FinalCTA() {
                 onChange={(e) => signup.setBotcheck(e.target.value)}
               />
               <button type="submit" className="cta-newsletter-btn" disabled={signup.sending}>
-                {signup.sending ? 'Sending' : 'Stay Up-to-Date'}
+                {signup.sending ? t.common.sending : t.game.ctaButton}
               </button>
             </form>
             <p className="cta-newsletter-msg" role="status" aria-live="polite">

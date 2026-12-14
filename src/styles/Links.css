@@ -229,3 +229,13 @@
   font-size: 0.8rem;
   color: var(--text-dim);
 }
+
+/* The language dropdown sits at the right edge here, so its menu opens leftwards. */
+.links-footer .lang-switch {
+  margin-left: auto;
+}
+
+.links-footer .lang-switch--up .lang-switch-menu {
+  left: auto;
+  right: 0;
+}

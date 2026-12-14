@@ -9,8 +9,10 @@ import {
   dispatches,
   formatDispatchDate,
   formatDispatchTime,
+  localizeDispatch,
   type DispatchBlock,
 } from '../data/dispatches';
+import { useI18n } from '../i18n';
 import { STEAM_URL } from '../data/games';
 import '../styles/StudioHome.css';
 import '../styles/News.css';
@@ -18,6 +20,8 @@ import '../styles/News.css';
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
 function Block({ block }: { block: DispatchBlock }) {
+  const { to } = useI18n();
+
   switch (block.type) {
     case 'p':
       return <p>{block.text}</p>;
@@ -34,7 +38,7 @@ function Block({ block }: { block: DispatchBlock }) {
     case 'button':
       return (
         <p>
-          <Link to={block.to} className="article-inline-btn">
+          <Link to={to(block.to)} className="article-inline-btn">
             {block.label} <ArrowRight size={15} />
           </Link>
         </p>
@@ -51,9 +55,14 @@ function Block({ block }: { block: DispatchBlock }) {
 
 export default function NewsArticle() {
   const { id } = useParams();
-  const article = dispatches.find((d) => d.id === id);
+  const { lang, t, to } = useI18n();
+  const found = dispatches.find((d) => d.id === id);
 
-  if (!article) return <NotFound />;
+  if (!found) return <NotFound />;
+
+  const article = localizeDispatch(found, lang);
+  // On the Azerbaijani site, an article without a translation is shown in English.
+  const untranslated = article.contentLang !== lang;
 
   return (
     <div className="news-page">
@@ -70,30 +79,31 @@ export default function NewsArticle() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: easeOut }}
         >
-          <Link to="/news" className="article-back">
-            <ArrowLeft size={14} /> All dispatches
+          <Link to={to('/news')} className="article-back">
+            <ArrowLeft size={14} /> {t.common.allDispatches}
           </Link>
 
           <header className="article-header">
             <div className="news-card-meta">
-              <span className="article-tag">{article.category}</span>
+              <span className="article-tag">{t.categories[article.categoryKey]}</span>
               <time dateTime={article.publishedAt}>
-                {formatDispatchDate(article.publishedAt)}, {formatDispatchTime(article.publishedAt)}
+                {formatDispatchDate(article.publishedAt, lang)}, {formatDispatchTime(article.publishedAt)}
               </time>
               <span aria-hidden>&middot;</span>
               <span>{article.readTime}</span>
             </div>
-            <h1 className="article-title">{article.title}</h1>
+            <h1 className="article-title" lang={article.contentLang}>{article.title}</h1>
+            {untranslated && <p className="article-lang-note">{t.article.untranslated}</p>}
           </header>
 
-          <article className="article-body">
+          <article className="article-body" lang={article.contentLang}>
             {article.body.map((block, i) => (
               <Block key={i} block={block} />
             ))}
 
             {article.author && (
               <p className="article-signoff">
-                {article.signoff ?? 'Cheers,'}
+                {article.signoff ?? (untranslated ? 'Cheers,' : t.article.defaultSignoff)}
                 <br />
                 {article.author}
               </p>
@@ -106,7 +116,7 @@ export default function NewsArticle() {
             rel="noopener noreferrer"
             className="article-cta"
           >
-            Wishlist Mind Your Stay on Steam <ArrowUpRight size={16} />
+            {t.article.wishlistCta} <ArrowUpRight size={16} />
           </a>
         </motion.main>
       </div>

@@ -6,6 +6,10 @@ import react from '@vitejs/plugin-react'
 const SITE_URL = 'https://massivedreamers.com'
 const DEFAULT_IMAGE = '/og/default.jpg'
 
+type Lang = 'en' | 'az'
+const LANGS: Lang[] = ['en', 'az']
+const OG_LOCALE: Record<Lang, string> = { en: 'en_US', az: 'az_AZ' }
+
 interface PageMeta {
   path: string
   title: string
@@ -13,23 +17,37 @@ interface PageMeta {
   image?: string
   type?: 'website' | 'article'
   publishedAt?: string
+  // Azerbaijani title and description, used for the copy under /az.
+  // Without it the /az copy keeps the English text.
+  az?: { title: string; description: string }
 }
 
 // Social sites (Facebook, X, LinkedIn, Telegram...) don't run JavaScript, so link
 // previews only see the static HTML. Each route below gets its own HTML file with
-// its own title, description and image.
+// its own title, description and image, once in English at its original path and
+// once in Azerbaijani under /az.
 const PAGES: PageMeta[] = [
   {
     path: '/',
     title: 'Massive Dreamers | Independent Game Studio',
     description:
       'Massive Dreamers is an independent game studio making Mind Your Stay, a noir narrative RPG coming to PC in 2027.',
+    az: {
+      title: 'Massive Dreamers | Müstəqil Oyun Studiyası',
+      description:
+        'Massive Dreamers 2027-ci ildə PC-yə çıxacaq nuar hekayə RPG-si Mind Your Stay-i hazırlayan müstəqil oyun studiyasıdır.',
+    },
   },
   {
     path: '/games',
     title: 'Games | Massive Dreamers',
     description:
       'Small, dense, handcrafted games. One in development, two in planning, all built for players who remember the games they finish.',
+    az: {
+      title: 'Oyunlar | Massive Dreamers',
+      description:
+        'Kiçik, sıx, əl əməyi ilə hazırlanan oyunlar. Biri hazırlanır, ikisi planlaşdırılır — hamısı bitirdiyi oyunları unutmayan oyunçular üçündür.',
+    },
   },
   {
     path: '/mind-your-stay',
@@ -37,23 +55,42 @@ const PAGES: PageMeta[] = [
     description:
       'A noir management adventure inside Hotel Safe Haven during an escalating revolution. Talk to guests, weigh moral tradeoffs, and see who you are when the corridors get quiet.',
     image: '/og/mind-your-stay.jpg',
+    az: {
+      title: 'Mind Your Stay | Massive Dreamers',
+      description:
+        'Güclənən inqilab dövründə Safe Haven otelində cərəyan edən nuar idarəetmə macərası. Qonaqlarla danışın, mənəvi seçimləri ölçüb-biçin və dəhlizlər səssizləşəndə kim olduğunuzu görün.',
+    },
   },
   {
     path: '/news',
     title: 'News | Massive Dreamers',
     description:
       'Development writing, announcements, and design diaries from Massive Dreamers.',
+    az: {
+      title: 'Xəbərlər | Massive Dreamers',
+      description:
+        'Massive Dreamers-dən hazırlanma prosesi haqqında yazılar, elanlar və dizayn gündəlikləri.',
+    },
   },
   {
     path: '/about',
     title: 'About | Massive Dreamers',
     description:
       'We build worlds not to be completed, but to be felt and remembered. Meet the team behind Massive Dreamers.',
+    az: {
+      title: 'Haqqımızda | Massive Dreamers',
+      description:
+        'Biz dünyaları bitirilmək üçün yox, hiss edilmək və xatırlanmaq üçün qururuq. Massive Dreamers komandası ilə tanış olun.',
+    },
   },
   {
     path: '/contact',
     title: 'Contact | Massive Dreamers',
     description: 'Press, publishing, playtesting, or a note. We read everything.',
+    az: {
+      title: 'Əlaqə | Massive Dreamers',
+      description: 'Mətbuat, nəşriyyat, pleytest və ya sadəcə bir məktub. Hamısını oxuyuruq.',
+    },
   },
   {
     path: '/links',
@@ -61,6 +98,11 @@ const PAGES: PageMeta[] = [
     description:
       'A noir narrative RPG inside Hotel Safe Haven, during an escalating revolution. Wishlist on Steam and follow the studio.',
     image: '/og/mind-your-stay.jpg',
+    az: {
+      title: 'Mind Your Stay | Keçidlər',
+      description:
+        'Güclənən inqilab dövründə Safe Haven otelində cərəyan edən nuar hekayə RPG-si. Steam-də wishlist-ə əlavə edin və studiyanı izləyin.',
+    },
   },
 ]
 
@@ -70,6 +112,7 @@ interface DispatchMeta {
   excerpt: string
   publishedAt: string
   ogImage?: string
+  az?: { title: string; excerpt: string }
 }
 
 async function loadArticlePages(root: string): Promise<PageMeta[]> {
@@ -86,6 +129,7 @@ async function loadArticlePages(root: string): Promise<PageMeta[]> {
       image: d.ogImage,
       type: 'article',
       publishedAt: d.publishedAt,
+      az: d.az && { title: `${d.az.title} | Massive Dreamers`, description: d.az.excerpt },
     }))
   } catch (err) {
     // A broken preview shouldn't break the deploy: articles fall back to the default tags.
@@ -102,16 +146,31 @@ function escapeHtml(value: string) {
     .replace(/>/g, '&gt;')
 }
 
-function seoTags(page: PageMeta) {
-  const title = escapeHtml(page.title)
-  const description = escapeHtml(page.description)
-  const url = `${SITE_URL}${page.path === '/' ? '/' : `${page.path}/`}`
+// "/news" -> "https://massivedreamers.com/news/" or ".../az/news/"
+function pageUrl(pagePath: string, lang: Lang) {
+  const prefix = lang === 'az' ? '/az' : ''
+  return `${SITE_URL}${prefix}${pagePath === '/' ? '/' : `${pagePath}/`}`
+}
+
+function seoTags(page: PageMeta, lang: Lang) {
+  const text = lang === 'az' && page.az ? page.az : page
+  const title = escapeHtml(text.title)
+  const description = escapeHtml(text.description)
+  const url = pageUrl(page.path, lang)
   const image = `${SITE_URL}${page.image ?? DEFAULT_IMAGE}`
+  // An /az page with no translation is a copy of the English one: point search
+  // engines at the original.
+  const canonical = lang === 'az' && !page.az ? pageUrl(page.path, 'en') : url
 
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="en" href="${pageUrl(page.path, 'en')}" />`,
+    `<link rel="alternate" hreflang="az" href="${pageUrl(page.path, 'az')}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(page.path, 'en')}" />`,
     `<meta property="og:type" content="${page.type ?? 'website'}" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
     `<meta property="og:site_name" content="Massive Dreamers" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
@@ -160,10 +219,14 @@ function spaFallback(): Plugin {
 
       const pages = [...PAGES, ...(await loadArticlePages(root))]
       for (const page of pages) {
-        const html = template.replace(SEO_BLOCK, () => `<!--seo:start-->\n    ${seoTags(page)}\n    <!--seo:end-->`)
-        const pageDir = path.join(dir, page.path)
-        mkdirSync(pageDir, { recursive: true })
-        writeFileSync(path.join(pageDir, 'index.html'), html)
+        for (const lang of LANGS) {
+          const html = template
+            .replace('<html lang="en">', () => `<html lang="${lang}">`)
+            .replace(SEO_BLOCK, () => `<!--seo:start-->\n    ${seoTags(page, lang)}\n    <!--seo:end-->`)
+          const pageDir = path.join(dir, lang === 'az' ? 'az' : '', page.path)
+          mkdirSync(pageDir, { recursive: true })
+          writeFileSync(path.join(pageDir, 'index.html'), html)
+        }
       }
     },
   }

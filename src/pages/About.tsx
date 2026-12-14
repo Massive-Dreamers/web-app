@@ -2,30 +2,16 @@ import { motion } from 'framer-motion';
 import StudioHeader from '../components/StudioHeader';
 import Footer from '../components/Footer';
 import AbstractField from '../components/AbstractField';
+import { useI18n } from '../i18n';
 import '../styles/StudioHome.css';
 import '../styles/About.css';
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
-const pillars = [
-  {
-    number: '01',
-    title: 'Deep narrative',
-    body: 'Nuanced dialogue, morally difficult decisions, stories without easy answers. We write for players who read the room.',
-  },
-  {
-    number: '02',
-    title: 'Handcrafted worlds',
-    body: 'Every corridor, room, and document is authored. We prize dense environmental storytelling over procedurally generated breadth.',
-  },
-  {
-    number: '03',
-    title: 'Consequential agency',
-    body: 'Choices leave marks. Dialogue, management, small hesitations — each generates a branch the world remembers.',
-  },
-];
-
 export default function About() {
+  const { t } = useI18n();
+  const pillars = t.about.pillars.map((p, i) => ({ ...p, number: `0${i + 1}` }));
+
   return (
     <div className="about-page">
       <StudioHeader />
@@ -43,11 +29,14 @@ export default function About() {
             transition={{ duration: 0.9, ease: easeOut }}
           >
             <h1 className="about-hero-statement">
-              <span className="about-hero-line">We build worlds</span>
-              <span className="about-hero-line about-hero-line-em">not to be completed,</span>
-              <span className="about-hero-line">but to be felt, remembered,</span>
-              <span className="about-hero-line">and debated long after</span>
-              <span className="about-hero-line">the credits roll.</span>
+              {t.about.heroLines.map((line, i) => (
+                <span
+                  key={i}
+                  className={`about-hero-line${i === 1 ? ' about-hero-line-em' : ''}`}
+                >
+                  {line}
+                </span>
+              ))}
             </h1>
           </motion.section>
 
@@ -58,23 +47,11 @@ export default function About() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.85, ease: easeOut }}
           >
-            <div className="about-narrative-label">The studio</div>
+            <div className="about-narrative-label">{t.about.studioLabel}</div>
             <div className="about-narrative-body">
-              <p>
-                Massive Dreamers is an independent studio in Baku, Azerbaijan. We were founded
-                on a shared conviction: video games are the most powerful narrative medium in
-                human history, and most of them refuse to act like it.
-              </p>
-              <p>
-                Instead of vast, shallow sandboxes, we build dense, meaningful, handcrafted
-                worlds. Our debut project, <strong>Mind Your Stay</strong>, places the player
-                in a pressure cooker of political turmoil, moral ambiguity, and deep character
-                psychology &mdash; a hotel that watches back.
-              </p>
-              <p>
-                We are small. That is not a limitation of ambition; it is the shape of the
-                ambition.
-              </p>
+              {t.about.narrative.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
           </motion.section>
 
@@ -86,7 +63,7 @@ export default function About() {
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.75, ease: easeOut }}
             >
-              What the studio is for.
+              {t.about.pillarsHeading}
             </motion.h2>
 
             <ol className="about-pillars-list">

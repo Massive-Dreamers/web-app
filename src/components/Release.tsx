@@ -4,11 +4,13 @@ import { Bell, X, CheckCircle2 } from 'lucide-react';
 import steamLogo from '../assets/steamlogo.png';
 import { STEAM_URL } from '../data/games';
 import { useNewsletterSignup } from '../hooks/useNewsletterSignup';
+import { useI18n } from '../i18n';
 import '../styles/Release.css';
 
 export default function Release() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const signup = useNewsletterSignup('release-modal');
+  const { t } = useI18n();
 
   const isSubmitted = signup.status === 'success';
 
@@ -38,16 +40,16 @@ export default function Release() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="release-tag">Coming to PC</div>
+          <div className="release-tag">{t.game.releaseTag}</div>
           <h1 className="release-year">2027</h1>
           
           <div className="release-action">
             <a href={STEAM_URL} target="_blank" rel="noopener noreferrer" className="wishlist-btn">
               <img src={steamLogo} alt="Steam" className="steam-btn-icon" />
-              Wishlist Now <span>→</span>
+              {t.game.wishlistNow} <span>→</span>
             </a>
             <button className="notify-btn" onClick={() => setIsModalOpen(true)}>
-              <Bell size={15} /> Get Notified
+              <Bell size={15} /> {t.game.getNotified}
             </button>
           </div>
         </motion.div>
@@ -74,19 +76,19 @@ export default function Release() {
                   <div className="notify-modal-icon">
                     <Bell size={24} />
                   </div>
-                  <h3 className="notify-modal-title">Be the First to Know</h3>
+                  <h3 className="notify-modal-title">{t.game.notifyTitle}</h3>
                   <p className="notify-modal-desc">
-                    Subscribe with your email to receive an instant update when <strong>Mind Your Stay</strong> officially launches.
+                    {t.game.notifyDesc}
                   </p>
                   <form onSubmit={handleSubmit} className="notify-modal-form">
                     <input 
                       type="email" 
-                      placeholder="Enter your email" 
+                      placeholder={t.game.emailPlaceholder}
                       value={signup.email}
                       onChange={(e) => signup.updateEmail(e.target.value)}
                       required
                       className="notify-modal-input" 
-                      aria-label="Email address"
+                      aria-label={t.common.emailAddress}
                     />
                     <input
                       type="text"
@@ -99,7 +101,7 @@ export default function Release() {
                       onChange={(e) => signup.setBotcheck(e.target.value)}
                     />
                     <button type="submit" className="notify-modal-submit" disabled={signup.sending}>
-                      {signup.sending ? 'Sending...' : 'Notify Me'}
+                      {signup.sending ? t.game.notifySending : t.game.notifyMe}
                     </button>
                     {signup.status !== 'success' && signup.message && (
                       <p className="notify-modal-msg" role="status" aria-live="polite">
@@ -111,9 +113,9 @@ export default function Release() {
               ) : (
                 <div className="notify-modal-success">
                   <CheckCircle2 size={36} color="var(--accent-orange)" />
-                  <h3 className="notify-modal-title">You're on the list!</h3>
+                  <h3 className="notify-modal-title">{t.game.notifySuccessTitle}</h3>
                   <p className="notify-modal-desc">
-                    You'll be the first to know the moment Safe Haven opens its doors in 2027.
+                    {t.game.notifySuccessDesc}
                   </p>
                 </div>
               )}

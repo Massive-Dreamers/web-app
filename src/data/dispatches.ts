@@ -1,6 +1,7 @@
 import roomsImg from '../assets/rooms.png';
 import architectureImg from '../assets/architecture.png';
 import lobbyImg from '../assets/lobby.png';
+import { AZ_MONTHS, type Lang } from '../i18n/lang';
 
 export type NewsCategory = 'announcement' | 'devlog' | 'design' | 'tech';
 export type NewsCategoryLabel = 'Announcement' | 'Devlog' | 'Design Diary' | 'Tech';
@@ -31,6 +32,36 @@ export interface Dispatch {
   // Link-preview image for social sites: a 1200x630 file under public/og/.
   ogImage?: string;
   body: DispatchBlock[];
+  // Azerbaijani version, shown under /az/news/<id>. Until it is added, the
+  // Azerbaijani site shows the English article.
+  az?: DispatchTranslation;
+}
+
+// The parts of an article that change with the language. `readTime`, `author`
+// and `signoff` fall back to the English ones when left out.
+export interface DispatchTranslation {
+  title: string;
+  excerpt: string;
+  body: DispatchBlock[];
+  readTime?: string;
+  author?: string;
+  signoff?: string;
+}
+
+// An article ready to render in one language. `contentLang` is the language the
+// text is actually in: 'en' on the Azerbaijani site when there is no translation.
+export type LocalizedDispatch = Dispatch & { contentLang: Lang };
+
+export function localizeDispatch(d: Dispatch, lang: Lang): LocalizedDispatch {
+  if (lang === 'en') return { ...d, contentLang: 'en' };
+
+  return {
+    ...d,
+    ...d.az,
+    // "3 min" -> "3 dəq", so the English read time needs no retyping.
+    readTime: (d.az?.readTime ?? d.readTime).replace(/\bmin\b/, 'dəq'),
+    contentLang: d.az ? 'az' : 'en',
+  };
 }
 
 export const dispatches: Dispatch[] = [
@@ -273,9 +304,15 @@ export const dispatches: Dispatch[] = [
   },
 ];
 
-// "1 November 2026" — shown in the reader's own time zone.
-export function formatDispatchDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-GB', {
+// "1 November 2026" / "1 noyabr 2026" — shown in the reader's own time zone.
+export function formatDispatchDate(iso: string, lang: Lang = 'en'): string {
+  const date = new Date(iso);
+
+  if (lang === 'az') {
+    return `${date.getDate()} ${AZ_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  }
+
+  return date.toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

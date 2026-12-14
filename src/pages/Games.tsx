@@ -4,13 +4,16 @@ import { ArrowUpRight } from 'lucide-react';
 import StudioHeader from '../components/StudioHeader';
 import Footer from '../components/Footer';
 import AbstractField from '../components/AbstractField';
-import { games } from '../data/games';
+import { games, localizeGame } from '../data/games';
+import { useI18n } from '../i18n';
 import '../styles/StudioHome.css';
 import '../styles/Games.css';
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
 export default function Games() {
+  const { lang, t, to } = useI18n();
+
   return (
     <div className="games-page">
       <StudioHeader />
@@ -27,18 +30,18 @@ export default function Games() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: easeOut }}
         >
-          <h1 className="games-title">Games we are making.</h1>
+          <h1 className="games-title">{t.games.title}</h1>
           <p className="games-subtitle">
-            Small, dense, handcrafted. One in development, two in planning, all built for
-            players who remember the games they finish.
+            {t.games.subtitle}
           </p>
         </motion.header>
 
         <div className="games-grid">
-          {games.map((g, i) => {
+          {games.map((game, i) => {
+            const g = localizeGame(game, lang);
             const isFlagship = g.flagship;
             const CardRoot = isFlagship && g.href ? Link : 'div';
-            const cardProps = isFlagship && g.href ? { to: g.href } : {};
+            const cardProps = isFlagship && g.href ? { to: to(g.href) } : {};
 
             return (
               <motion.article
@@ -67,22 +70,22 @@ export default function Games() {
                         <span>{g.release}</span>
                       </div>
                       <h2 className="games-card-title">
-                        {isFlagship ? g.title : 'Coming Soon'}
+                        {isFlagship ? g.title : t.common.comingSoon}
                       </h2>
                       {isFlagship ? (
                         <p className="games-card-desc">{g.description}</p>
                       ) : (
                         <p className="games-card-desc games-card-desc-muted">
-                          Project XXX &middot; details under wraps
+                          {t.games.underWraps}
                         </p>
                       )}
                       <div className="games-card-cta">
                         {isFlagship ? (
                           <>
-                            Explore Mind Your Stay <ArrowUpRight size={16} />
+                            {t.games.explore} <ArrowUpRight size={16} />
                           </>
                         ) : (
-                          <>Announcement pending</>
+                          <>{t.games.pending}</>
                         )}
                       </div>
                     </div>

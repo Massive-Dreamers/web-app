@@ -4,6 +4,8 @@ export interface Social {
   icon: BrandName;
   label: string;
   handle: string;
+  // Azerbaijani wording, for handles that are a phrase rather than a username.
+  handleAz?: string;
   href: string;
 }
 
@@ -14,6 +16,7 @@ export const socials: Social[] = [
     icon: 'discord',
     label: 'Discord',
     handle: 'Join the server',
+    handleAz: 'Serverə qoşulun',
     href: 'https://discord.gg/Q45kJ3k2WW',
   },
   {

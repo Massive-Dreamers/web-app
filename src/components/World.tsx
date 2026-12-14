@@ -2,33 +2,20 @@ import { motion } from 'framer-motion';
 import dialogImg from '../assets/dialog_card.png';
 import roomsImg from '../assets/rooms.png';
 import bookImg from '../assets/rich_world_book.jpg';
+import { useI18n } from '../i18n';
 import '../styles/World.css';
 
-const cards = [
-  {
-    id: '01',
-    category: 'Traversal',
-    title: 'Choose Your Own Path',
-    desc: 'Your decisions matter, so choose your own path through the story with branching dialogue options.',
-    image: dialogImg
-  },
-  {
-    id: '02',
-    category: 'Simulation',
-    title: 'Manage the Hotel',
-    desc: 'Manage this hotel in the middle of a raging revolution. Allocate guests, earn money and upgrade rooms.',
-    image: roomsImg
-  },
-  {
-    id: '03',
-    category: 'Narrative',
-    title: 'Experience the Rich World',
-    desc: 'Talk to your guests, learn their stories and experience this rich world full of drama, politics and war.',
-    image: bookImg
-  }
-];
+// Text for each card lives in the dictionaries (game.worldCards), in this order.
+const cardImages = [dialogImg, roomsImg, bookImg];
 
 export default function World() {
+  const { t } = useI18n();
+  const cards = t.game.worldCards.map((card, i) => ({
+    ...card,
+    id: `0${i + 1}`,
+    image: cardImages[i],
+  }));
+
   return (
     <section className="world-section-container" id="world">
       <div className="world-content">
@@ -40,7 +27,7 @@ export default function World() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ delay: 0.1 }}
           >
-            What is the game <span className="highlight-orange">about</span>
+            {t.game.worldTitle}
           </motion.h2>
           
           <motion.p 
@@ -50,8 +37,8 @@ export default function World() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ delay: 0.2 }}
           >
-            Talk to the guests of Safe Haven - a hotel located right next to a growing revolution.<br/>
-            Choose your path through the story, manage the hotel, and experience a world full of history, politics and drama.
+            {t.game.worldBody[0]}<br/>
+            {t.game.worldBody[1]}
           </motion.p>
         </div>
 

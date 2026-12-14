@@ -7,53 +7,16 @@ import StudioHeader from '../components/StudioHeader';
 import Footer from '../components/Footer';
 import SteamCard from '../components/SteamCard';
 import AbstractField from '../components/AbstractField';
-import { games } from '../data/games';
-import { dispatches, formatDispatchDate } from '../data/dispatches';
+import { games, localizeGame } from '../data/games';
+import { dispatches, formatDispatchDate, localizeDispatch } from '../data/dispatches';
 import { useNewsletterSignup } from '../hooks/useNewsletterSignup';
+import { useI18n } from '../i18n';
 import '../styles/StudioHome.css';
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
-const slate = games.map((g) => ({
-  id: g.slug,
-  index: g.index,
-  title: g.title,
-  status: g.statusLabel,
-  release: g.release,
-  genre: g.genre,
-  image: g.image,
-  href: g.href ?? '/games',
-  flagship: g.flagship,
-}));
-
-const dispatchPreview = dispatches.slice(0, 3).map((d) => ({
-  id: d.id,
-  title: d.title,
-  category: d.category,
-  publishedAt: d.publishedAt,
-  image: d.image,
-  href: d.href,
-}));
-
-const pillars = [
-  {
-    number: '01',
-    title: 'Deep narrative',
-    body: 'Nuanced dialogue, morally difficult decisions, stories without easy answers.',
-  },
-  {
-    number: '02',
-    title: 'Handcrafted worlds',
-    body: 'Every corridor, room, and document is authored. No procedural filler.',
-  },
-  {
-    number: '03',
-    title: 'Consequential agency',
-    body: 'Choices leave marks. The world remembers what you did and what you refused.',
-  },
-];
-
 function HeroSection() {
+  const { t, to } = useI18n();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -82,7 +45,7 @@ function HeroSection() {
             }}
           >
             <span className="home-hero-title-row home-hero-title-row-welcome">
-              {['Welcome', 'to'].map((word, i) => (
+              {t.home.heroWelcome.map((word, i) => (
                 <span key={i} className="home-hero-title-clip">
                   <motion.span
                     className="home-hero-title-word"
@@ -96,7 +59,8 @@ function HeroSection() {
                 </span>
               ))}
             </span>
-            <span className="home-hero-title-row">
+            {/* lang="en": the studio name keeps its plain I when uppercased on /az */}
+            <span className="home-hero-title-row" lang="en">
               {['Massive', 'Dreamers'].map((word, i) => (
                 <span key={i} className="home-hero-title-clip">
                   <motion.span
@@ -119,7 +83,7 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.55, ease: easeOut }}
           >
-            We&rsquo;re an indie studio from Azerbaijan trying to turn dreams into reality.
+            {t.home.heroDesc}
           </motion.p>
 
           <motion.div
@@ -128,11 +92,11 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.75, ease: easeOut }}
           >
-            <Link to="/games" className="home-btn-primary">
-              See our games <ArrowRight size={16} />
+            <Link to={to('/games')} className="home-btn-primary">
+              {t.home.seeGames} <ArrowRight size={16} />
             </Link>
-            <Link to="/about" className="home-btn-ghost">
-              About the studio
+            <Link to={to('/about')} className="home-btn-ghost">
+              {t.home.aboutStudio}
             </Link>
           </motion.div>
         </div>
@@ -144,7 +108,7 @@ function HeroSection() {
         animate={{ opacity: 0.7 }}
         transition={{ duration: 1, delay: 2.2, ease: easeOut }}
       >
-        <span>Scroll</span>
+        <span>{t.home.scroll}</span>
         <motion.span
           className="home-hero-scroll-arrow"
           animate={{ y: [0, 6, 0] }}
@@ -159,6 +123,8 @@ function HeroSection() {
 }
 
 function FloatingPromo({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+
   return (
     <motion.aside
       className="home-floating-promo"
@@ -179,7 +145,7 @@ function FloatingPromo({ onClose }: { onClose: () => void }) {
         scale: 0.94,
         transition: { duration: 0.12, ease: 'easeOut' },
       }}
-      aria-label="New game announcement"
+      aria-label={t.home.promoLabel}
     >
       <motion.div
         className="home-floating-promo-float"
@@ -194,7 +160,7 @@ function FloatingPromo({ onClose }: { onClose: () => void }) {
         <button
           className="home-hero-promo-close"
           onClick={onClose}
-          aria-label="Dismiss"
+          aria-label={t.home.dismiss}
         >
           <X size={18} />
         </button>
@@ -206,6 +172,22 @@ function FloatingPromo({ onClose }: { onClose: () => void }) {
 }
 
 function SlateSection() {
+  const { lang, t, to } = useI18n();
+  const slate = games.map((game) => {
+    const g = localizeGame(game, lang);
+    return {
+      id: g.slug,
+      index: g.index,
+      title: g.title,
+      status: g.statusLabel,
+      release: g.release,
+      genre: g.genre,
+      image: g.image,
+      href: g.href ?? '/games',
+      flagship: g.flagship,
+    };
+  });
+
   return (
     <section className="home-slate" id="games">
       <div className="studio-container">
@@ -217,10 +199,10 @@ function SlateSection() {
           transition={{ duration: 0.8, ease: easeOut }}
         >
           <div>
-            <h2 className="home-section-title">Three worlds we are making.</h2>
+            <h2 className="home-section-title">{t.home.slateTitle}</h2>
           </div>
-          <Link to="/games" className="home-section-link">
-            Full slate <ArrowRight size={14} />
+          <Link to={to('/games')} className="home-section-link">
+            {t.home.fullSlate} <ArrowRight size={14} />
           </Link>
         </motion.div>
 
@@ -234,7 +216,7 @@ function SlateSection() {
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.9, delay: i * 0.12, ease: easeOut }}
             >
-              <Link to={s.href} className="home-slate-link">
+              <Link to={to(s.href)} className="home-slate-link">
                 <div className="home-slate-media">
                   {s.flagship ? (
                     <>
@@ -244,7 +226,7 @@ function SlateSection() {
                   ) : (
                     <div className="home-slate-placeholder" aria-hidden>
                       <div className="home-slate-placeholder-blur" />
-                      <span className="home-slate-placeholder-label">Coming Soon</span>
+                      <span className="home-slate-placeholder-label">{t.common.comingSoon}</span>
                     </div>
                   )}
                   <span className="home-slate-index" aria-hidden>{s.index}</span>
@@ -262,7 +244,7 @@ function SlateSection() {
                       <div className="home-slate-genre">{s.genre}</div>
                     </>
                   ) : (
-                    <h3 className="home-slate-title home-slate-title-concept">Project XXX</h3>
+                    <h3 className="home-slate-title home-slate-title-concept">{t.common.projectX}</h3>
                   )}
                 </div>
               </Link>
@@ -275,6 +257,9 @@ function SlateSection() {
 }
 
 function ManifestoSection() {
+  const { t, to } = useI18n();
+  const pillars = t.home.pillars.map((p, i) => ({ ...p, number: `0${i + 1}` }));
+
   return (
     <section className="home-manifesto">
       <div className="home-manifesto-bg" aria-hidden>
@@ -294,11 +279,11 @@ function ManifestoSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 1, delay: 0.15, ease: easeOut }}
         >
-          Games are the most powerful narrative medium
+          {t.home.manifesto[0]}
           <br />
-          <span className="home-manifesto-em">in human history.</span>
+          <span className="home-manifesto-em">{t.home.manifesto[1]}</span>
           <br />
-          Most of them refuse to act like it.
+          {t.home.manifesto[2]}
         </motion.h2>
 
         <div className="home-manifesto-pillars">
@@ -325,8 +310,8 @@ function ManifestoSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.9, delay: 0.75, ease: easeOut }}
         >
-          <Link to="/about" className="home-btn-ghost">
-            Read the manifesto <ArrowRight size={16} />
+          <Link to={to('/about')} className="home-btn-ghost">
+            {t.home.readManifesto} <ArrowRight size={16} />
           </Link>
         </motion.div>
       </div>
@@ -335,6 +320,8 @@ function ManifestoSection() {
 }
 
 function TrailerSection({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n();
+
   return (
     <section className="home-trailer">
       <div className="home-trailer-bg" aria-hidden>
@@ -354,7 +341,7 @@ function TrailerSection({ onOpen }: { onOpen: () => void }) {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.9, delay: 0.15, ease: easeOut }}
         >
-          Mind Your Stay &mdash; announcement reveal.
+          {t.home.trailerTitle}
         </motion.h2>
 
         <motion.p
@@ -364,7 +351,7 @@ function TrailerSection({ onOpen }: { onOpen: () => void }) {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.9, delay: 0.3, ease: easeOut }}
         >
-          Atmospheric tension, intricate pixel art, and a haunting original score.
+          {t.home.trailerDesc}
         </motion.p>
 
         <motion.div
@@ -377,7 +364,7 @@ function TrailerSection({ onOpen }: { onOpen: () => void }) {
             <span className="home-trailer-play">
               <Play size={16} fill="currentColor" />
             </span>
-            Watch the trailer
+            {t.home.watchTrailer}
           </button>
         </motion.div>
       </div>
@@ -386,6 +373,8 @@ function TrailerSection({ onOpen }: { onOpen: () => void }) {
 }
 
 function TrailerModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -407,7 +396,7 @@ function TrailerModal({ open, onClose }: { open: boolean; onClose: () => void })
           className="trailer-modal"
           role="dialog"
           aria-modal="true"
-          aria-label="Mind Your Stay trailer"
+          aria-label={t.home.trailerLabel}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -426,7 +415,7 @@ function TrailerModal({ open, onClose }: { open: boolean; onClose: () => void })
               type="button"
               className="trailer-modal-close"
               onClick={onClose}
-              aria-label="Close trailer"
+              aria-label={t.home.closeTrailer}
             >
               <X size={16} />
             </button>
@@ -448,6 +437,8 @@ export default function StudioHome() {
   const signup = useNewsletterSignup('home-signup');
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [promoOpen, setPromoOpen] = useState(true);
+  const { lang, t, to } = useI18n();
+  const dispatchPreview = dispatches.slice(0, 3).map((d) => localizeDispatch(d, lang));
 
   return (
     <div className="studio-page-wrapper">
@@ -468,10 +459,10 @@ export default function StudioHome() {
             transition={{ duration: 0.8, ease: easeOut }}
           >
             <div>
-              <h2 className="home-section-title">Dispatches from the studio.</h2>
+              <h2 className="home-section-title">{t.common.dispatchesTitle}</h2>
             </div>
-            <Link to="/news" className="home-section-link">
-              All dispatches <ArrowRight size={14} />
+            <Link to={to('/news')} className="home-section-link">
+              {t.common.allDispatches} <ArrowRight size={14} />
             </Link>
           </motion.div>
 
@@ -485,19 +476,19 @@ export default function StudioHome() {
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.75, delay: i * 0.1, ease: easeOut }}
               >
-                <Link to={d.href} className="home-dispatch-link">
+                <Link to={to(d.href)} className="home-dispatch-link">
                   <div className="home-dispatch-media">
                     <img src={d.image} alt={d.title} />
                   </div>
                   <div className="home-dispatch-body">
                     <div className="home-dispatch-meta">
-                      <span className="home-dispatch-cat">{d.category}</span>
+                      <span className="home-dispatch-cat">{t.categories[d.categoryKey]}</span>
                       <span aria-hidden>&middot;</span>
-                      <time dateTime={d.publishedAt}>{formatDispatchDate(d.publishedAt)}</time>
+                      <time dateTime={d.publishedAt}>{formatDispatchDate(d.publishedAt, lang)}</time>
                     </div>
-                    <h3 className="home-dispatch-title">{d.title}</h3>
+                    <h3 className="home-dispatch-title" lang={d.contentLang}>{d.title}</h3>
                     <span className="home-dispatch-read">
-                      Read <ArrowRight size={14} />
+                      {t.common.read} <ArrowRight size={14} />
                     </span>
                   </div>
                 </Link>
@@ -531,10 +522,10 @@ export default function StudioHome() {
             <div className="home-signup-container">
               <div>
                 <h2 className="home-signup-title">
-                  Quiet notes from the studio, in your inbox.
+                  {t.home.signupTitle}
                 </h2>
                 <p className="home-signup-desc">
-                  Devlogs, announcements, playtest invitations. No hype, no schedule.
+                  {t.home.signupDesc}
                 </p>
               </div>
 
@@ -546,7 +537,7 @@ export default function StudioHome() {
                   onChange={(e) => signup.updateEmail(e.target.value)}
                   required
                   className="home-signup-input"
-                  aria-label="Email address"
+                  aria-label={t.common.emailAddress}
                 />
                 <input
                   type="text"
@@ -560,10 +551,10 @@ export default function StudioHome() {
                 />
                 <button type="submit" className="home-signup-btn" disabled={signup.sending}>
                   {signup.sending
-                    ? 'Sending'
+                    ? t.common.sending
                     : signup.status === 'success'
-                      ? 'Subscribed'
-                      : 'Subscribe'}
+                      ? t.home.subscribed
+                      : t.home.subscribe}
                 </button>
                 {signup.message && (
                   <span className="home-signup-msg" role="status" aria-live="polite">

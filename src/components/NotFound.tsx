@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { useI18n } from '../i18n';
 import '../styles/NotFound.css';
 
 export default function NotFound() {
+  const { t, to } = useI18n();
+
   return (
     <section className="notfound-page">
       <motion.div
@@ -12,11 +15,11 @@ export default function NotFound() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="notfound-meta">Not found &nbsp;·&nbsp; Error 404</div>
+        <div className="notfound-meta">{t.notFound.meta}</div>
         <h1 className="notfound-code">404</h1>
-        <p className="notfound-copy">No record of this room in the ledger.</p>
-        <Link to="/" className="notfound-link">
-          <ArrowLeft size={14} /> Return to the lobby
+        <p className="notfound-copy">{t.notFound.copy}</p>
+        <Link to={to('/')} className="notfound-link">
+          <ArrowLeft size={14} /> {t.notFound.back}
         </Link>
       </motion.div>
     </section>

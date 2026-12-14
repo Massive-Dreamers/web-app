@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, X, Maximize2, Minimize, Volume2, VolumeX } from 'lucide-react';
 import trailerVideo from '../assets/trailer.mp4';
 import lobbyImg from '../assets/lobby.png';
+import { useI18n } from '../i18n';
 import '../styles/Trailer.css';
 
 // Fiery ragged splatter/starburst play icon matching the reference artwork
@@ -115,6 +116,8 @@ function BrushBorderOverlay() {
 }
 
 export default function Trailer() {
+  const { t } = useI18n();
+  const tt = t.game.trailer;
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -326,7 +329,7 @@ export default function Trailer() {
                     onClick={handleTogglePlay}
                     whileHover={{ scale: 1.12 }}
                     whileTap={{ scale: 0.92 }}
-                    aria-label="Play Trailer"
+                    aria-label={tt.play}
                   >
                     <SplatPlayIcon size={92} />
                   </motion.button>
@@ -377,13 +380,13 @@ export default function Trailer() {
                       <button 
                         className="yt-ctrl-btn" 
                         onClick={handleTogglePlay}
-                        title={isPlaying ? "Pause (k)" : "Play (k)"}
+                        title={isPlaying ? tt.pauseKey : tt.playKey}
                       >
                         {isPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
                       </button>
 
                       <div className="yt-volume-group">
-                        <button className="yt-ctrl-btn" onClick={toggleMute} title={isMuted ? "Unmute" : "Mute"}>
+                        <button className="yt-ctrl-btn" onClick={toggleMute} title={isMuted ? tt.unmute : tt.mute}>
                           {isMuted || volume === 0 ? <VolumeX size={20} /> : <Volume2 size={20} />}
                         </button>
                         <input 
@@ -409,7 +412,7 @@ export default function Trailer() {
                       <button 
                         className="yt-ctrl-btn" 
                         onClick={toggleFullscreen}
-                        title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                        title={isFullscreen ? tt.exitFullscreen : tt.fullscreen}
                       >
                         {isFullscreen ? <Minimize size={18} /> : <Maximize2 size={18} />}
                       </button>
@@ -435,18 +438,18 @@ export default function Trailer() {
           >
             {/* Top Toolbar */}
             <div className="mini-player-header" onClick={(e) => e.stopPropagation()}>
-              <span className="mini-player-title">MIND YOUR STAY — OFFICIAL TRAILER</span>
+              <span className="mini-player-title">{tt.miniTitle}</span>
               <div className="mini-player-actions">
                 <button 
                   className="mini-btn" 
-                  title="Expand to Full View"
+                  title={tt.expand}
                   onClick={handleExpandToSection}
                 >
                   <Maximize2 size={14} />
                 </button>
                 <button 
                   className="mini-btn mini-btn-close" 
-                  title="Close"
+                  title={tt.close}
                   onClick={handleDismissMini}
                 >
                   <X size={14} />
@@ -486,7 +489,7 @@ export default function Trailer() {
             <div className="mini-player-footer" onClick={(e) => e.stopPropagation()}>
               <button className="mini-footer-btn" onClick={handleTogglePlay}>
                 {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-                <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                <span>{isPlaying ? tt.pauseShort : tt.playShort}</span>
               </button>
               <button className="mini-footer-btn" onClick={toggleMute}>
                 {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}

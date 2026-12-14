@@ -3,9 +3,11 @@ import { Play } from 'lucide-react';
 import steamLogo from '../assets/steamlogo.png';
 import { STEAM_URL } from '../data/games';
 import StudioHeader from './StudioHeader';
+import { useI18n } from '../i18n';
 import '../styles/Hero.css';
 
 export default function Hero() {
+  const { t } = useI18n();
   const scrollToTrailer = () => {
     document.getElementById('trailer')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -38,7 +40,7 @@ export default function Hero() {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.8 }}
             >
-              An indie point & click game inspired heavily by the game mechanics and storytelling of Papers, Please and Disco Elysium.
+              {t.game.heroSubtitle}
             </motion.p>
             
             <motion.div 
@@ -49,10 +51,10 @@ export default function Hero() {
             >
               <a href={STEAM_URL} target="_blank" rel="noopener noreferrer" className="btn-solid">
                 <img src={steamLogo} alt="Steam" className="steam-icon-btn" />
-                Add to Wishlist
+                {t.game.addToWishlist}
               </a>
               <button className="btn-outline" onClick={scrollToTrailer}>
-                Watch Trailer <Play size={13} fill="currentColor" className="icon-right" />
+                {t.game.watchTrailer} <Play size={13} fill="currentColor" className="icon-right" />
               </button>
             </motion.div>
           </div>

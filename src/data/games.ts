@@ -1,6 +1,7 @@
 import roomsImg from '../assets/rooms.png';
 import dialogCardImg from '../assets/dialog_card.png';
 import buildingsImg from '../assets/buildings.png';
+import type { Lang } from '../i18n/lang';
 
 export type GameStatus = 'active' | 'concept';
 
@@ -17,6 +18,8 @@ export interface Game {
   image: string;
   href: string | null;
   flagship: boolean;
+  // Azerbaijani text. Anything left out falls back to the English above.
+  az?: Partial<Pick<Game, 'statusLabel' | 'release' | 'genre' | 'description'>>;
 }
 
 export const STEAM_URL = 'https://store.steampowered.com/app/5213330/Mind_Your_Stay/';
@@ -36,6 +39,12 @@ export const games: Game[] = [
     image: roomsImg,
     href: '/mind-your-stay',
     flagship: true,
+    az: {
+      statusLabel: 'Hazırlanır',
+      genre: 'Hekayə yönümlü RPG',
+      description:
+        'Güclənən inqilab dövründə Safe Haven otelində cərəyan edən nuar idarəetmə macərası. Qonaqlarla danışın, mənəvi seçimləri ölçüb-biçin və dəhlizlər səssizləşəndə kim olduğunuzu görün.',
+    },
   },
   {
     slug: 'echo-horizon',
@@ -51,6 +60,7 @@ export const games: Game[] = [
     image: buildingsImg,
     href: '/games',
     flagship: false,
+    az: { statusLabel: 'Planlaşdırılır', release: 'Elan olunacaq' },
   },
   {
     slug: 'chrono-archive',
@@ -66,5 +76,10 @@ export const games: Game[] = [
     image: dialogCardImg,
     href: '/games',
     flagship: false,
+    az: { statusLabel: 'Planlaşdırılır', release: 'Elan olunacaq' },
   },
 ];
+
+export function localizeGame(game: Game, lang: Lang): Game {
+  return lang === 'az' && game.az ? { ...game, ...game.az } : game;
+}

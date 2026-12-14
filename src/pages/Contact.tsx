@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import StudioHeader from '../components/StudioHeader';
 import Footer from '../components/Footer';
 import AbstractField from '../components/AbstractField';
+import { useI18n } from '../i18n';
 import '../styles/StudioHome.css';
 import '../styles/Contact.css';
 
@@ -15,6 +16,7 @@ const EMAIL = 'info@massivedreamers.com';
 // They only allow submitting to the inbox they are bound to.
 const WEB3FORMS_KEY = '21bd2254-512f-4aa0-8a81-b261b3d52f37';
 
+// English on purpose: these go into the email the studio receives.
 const INQUIRY_LABELS: Record<string, string> = {
   general: 'General',
   press: 'Press & media',
@@ -32,6 +34,8 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   // Honeypot: bots fill hidden fields, humans never see it.
   const [botcheck, setBotcheck] = useState('');
+  const { t } = useI18n();
+  const c = t.contact;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,7 +98,7 @@ export default function Contact() {
           transition={{ duration: 0.85, ease: easeOut }}
         >
           <h1 className="contact-hero-title">
-            <span className="contact-hero-line">Say hello.</span>
+            <span className="contact-hero-line">{c.hello}</span>
             <a
               href={`mailto:${EMAIL}`}
               className="contact-hero-email"
@@ -105,7 +109,7 @@ export default function Contact() {
           </h1>
 
           <p className="contact-hero-subtitle">
-            Press, publishing, playtesting, or a note. We read everything.
+            {c.subtitle}
           </p>
         </motion.section>
 
@@ -116,19 +120,19 @@ export default function Contact() {
           transition={{ duration: 0.85, delay: 0.15, ease: easeOut }}
         >
           <div className="contact-form-heading">
-            <h2>Or send a message.</h2>
-            <p>Fill out the form and we&rsquo;ll get back within a few days.</p>
+            <h2>{c.formTitle}</h2>
+            <p>{c.formDesc}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="contact-form-row">
               <div className="form-field">
-                <label htmlFor="name" className="form-label">Name</label>
+                <label htmlFor="name" className="form-label">{c.name}</label>
                 <input
                   id="name"
                   type="text"
                   required
-                  placeholder="Your name"
+                  placeholder={c.namePlaceholder}
                   className="form-input"
                   value={formData.name}
                   onChange={(e) => update({ name: e.target.value })}
@@ -136,7 +140,7 @@ export default function Contact() {
               </div>
 
               <div className="form-field">
-                <label htmlFor="email" className="form-label">Email</label>
+                <label htmlFor="email" className="form-label">{c.email}</label>
                 <input
                   id="email"
                   type="email"
@@ -150,27 +154,27 @@ export default function Contact() {
             </div>
 
             <div className="form-field">
-              <label htmlFor="subject" className="form-label">Inquiry</label>
+              <label htmlFor="subject" className="form-label">{c.inquiry}</label>
               <select
                 id="subject"
                 className="form-select"
                 value={formData.subject}
                 onChange={(e) => update({ subject: e.target.value })}
               >
-                <option value="general">General</option>
-                <option value="press">Press &amp; media</option>
-                <option value="publishing">Publishing &amp; partnerships</option>
-                <option value="playtest">Playtesting</option>
-                <option value="careers">Careers</option>
+                <option value="general">{c.inquiries.general}</option>
+                <option value="press">{c.inquiries.press}</option>
+                <option value="publishing">{c.inquiries.publishing}</option>
+                <option value="playtest">{c.inquiries.playtest}</option>
+                <option value="careers">{c.inquiries.careers}</option>
               </select>
             </div>
 
             <div className="form-field">
-              <label htmlFor="message" className="form-label">Message</label>
+              <label htmlFor="message" className="form-label">{c.message}</label>
               <textarea
                 id="message"
                 required
-                placeholder="What’s on your mind?"
+                placeholder={c.messagePlaceholder}
                 className="form-textarea"
                 value={formData.message}
                 onChange={(e) => update({ message: e.target.value })}
@@ -190,14 +194,14 @@ export default function Contact() {
 
             <div className="contact-form-actions">
               <button type="submit" className="form-submit-btn" disabled={sending}>
-                {sending ? 'Sending' : status === 'success' ? 'Sent' : 'Send'}
+                {sending ? t.common.sending : status === 'success' ? c.sent : c.send}
               </button>
 
               <span className="form-status-msg" role="status" aria-live="polite">
-                {status === 'success' && 'Thank you. We’ll be in touch.'}
+                {status === 'success' && c.success}
                 {status === 'error' && (
                   <>
-                    Something went wrong. Please email us at{' '}
+                    {c.error}{' '}
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
                   </>
                 )}

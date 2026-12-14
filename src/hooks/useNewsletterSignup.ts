@@ -1,13 +1,8 @@
 import { useState } from 'react';
 import { submitSignup } from '../lib/newsletter';
+import { useI18n } from '../i18n';
 
 export type SignupStatus = 'idle' | 'sending' | 'success' | 'invalid' | 'error';
-
-export const SIGNUP_MESSAGES: Record<Exclude<SignupStatus, 'idle' | 'sending'>, string> = {
-  success: 'You’re on the list.',
-  invalid: 'That email doesn’t look right.',
-  error: 'Something went wrong. Please try again.',
-};
 
 /**
  * Shared state machine behind every newsletter form on the site.
@@ -18,6 +13,7 @@ export function useNewsletterSignup(source: string) {
   const [status, setStatus] = useState<SignupStatus>('idle');
   // Honeypot: hidden from people, filled in by bots.
   const [botcheck, setBotcheck] = useState('');
+  const { t } = useI18n();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +37,7 @@ export function useNewsletterSignup(source: string) {
     updateEmail,
     status,
     sending: status === 'sending',
-    message: status === 'idle' || status === 'sending' ? null : SIGNUP_MESSAGES[status],
+    message: status === 'idle' || status === 'sending' ? null : t.signup[status],
     botcheck,
     setBotcheck,
     submit,
