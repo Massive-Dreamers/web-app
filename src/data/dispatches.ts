@@ -1,5 +1,6 @@
 import roomsImg from '../assets/rooms.png';
 import architectureImg from '../assets/architecture.png';
+import lobbyImg from '../assets/lobby.png';
 
 export type NewsCategory = 'announcement' | 'devlog' | 'design' | 'tech';
 export type NewsCategoryLabel = 'Announcement' | 'Devlog' | 'Design Diary' | 'Tech';
@@ -33,6 +34,80 @@ export interface Dispatch {
 }
 
 export const dispatches: Dispatch[] = [
+  {
+    id: 'making-games-in-the-age-of-ai',
+    title: 'Making games in the age of AI: an indie dev’s take',
+    category: 'Devlog',
+    categoryKey: 'devlog',
+    publishedAt: '2026-12-14T10:15:00+04:00',
+    readTime: '3 min',
+    excerpt:
+      'Better AI tools mean more games, made cheaper and faster. Four principles that still matter, whatever tool you’re using, from someone who’s been trying to make games for six years.',
+    image: lobbyImg,
+    href: '/news/making-games-in-the-age-of-ai',
+    ogImage: '/og/mind-your-stay.jpg',
+    body: [
+      {
+        type: 'p',
+        text: 'As an indie developer, I think it’s time to address the impact of AI on game development from my own perspective.',
+      },
+      {
+        type: 'p',
+        text: 'The basics are simple: better AI tools lead to more and more games being developed cheaper and faster. I want to be optimistic, and say that it’s not all bad, considering AI tools make it possible for almost everyone to realize their dreams, and tell their stories through the medium of games. So, this post will include the thoughts of someone who’s been trying to make games for six years. I’m talking about myself, if it weren’t obvious.',
+      },
+      {
+        type: 'p',
+        text: 'Opinions of the masses are largely similar: “AI is bad.” This is even more apparent if you look at the recent reviews of Big Walk - a wonderful game made by humans. But the developers admitted to using coding agents for minor bugfixes and the community went wild.',
+      },
+      {
+        type: 'p',
+        text: 'So, I’m not going to preach to anyone saying “don’t use this, or use only that.” I don’t care what tool you are using as long as you follow the principles I’m about to list below.',
+      },
+      { type: 'h2', text: '1. Make games that you enjoy playing' },
+      {
+        type: 'p',
+        text: 'I consider this point non-negotiable. If you love playing story-based games, I’m not going to play your “co-opmultiplayermilliondollaridea” game. You’re simply not aware of what the players of this genre want.',
+      },
+      { type: 'h2', text: '2. Ability to code is not everything' },
+      {
+        type: 'p',
+        text: 'Making a game isn’t simply writing code. For me, gamedev consists of two major parts: making it and selling it. And believe me, making it is the easy part, especially now that there are thousands and thousands more competitors. So, research the market, find out what people want and whether you’re interested in making it.',
+      },
+      {
+        type: 'p',
+        text: 'Why are some games loved while others are sent to the pits of the Steam algorithm? You might as well do all this with AI (as I said, I don’t care), but it must be done. This will give you a basic understanding of who your audience is, and what they want to see.',
+      },
+      { type: 'h2', text: '3. Playtest, playtest, playtest' },
+      {
+        type: 'p',
+        text: 'So, there is your prototype, or demo or whatever. Looks nice. “It’s my dream game,” you say. As soon as someone else tries it, well, I’m really sorry but, it’s shit. Literally. If you’re your only playtester, you’ll make a game that satisfies you, and you only.',
+      },
+      {
+        type: 'p',
+        text: 'That’s why you need to find a focus group. Regularly have them play your game and give you feedback. Make, test, fix, make, test, fix… you get the idea.',
+      },
+      { type: 'h2', text: '4. Build your community' },
+      {
+        type: 'p',
+        text: 'For me, this is the hardest part. You need to find the people that will actively want something from you. They must believe in what you’re doing. They must root for you. And if they see consistent updates, they will be there for you when you launch. Gamedev is about building a community, because without one, you’re only one of the thousands of developers.',
+      },
+      { type: 'h2', text: 'What happens next?' },
+      {
+        type: 'p',
+        text: 'Being an indie dev, and also making money off of it, were very difficult until now. And with AI, it’s become even more difficult. Game releases each month increase exponentially. The market becomes oversaturated. I’m curious as to what will happen, too. I just wanted to share my thoughts about the matter.',
+      },
+      {
+        type: 'p',
+        text: 'Finally, our team has been working on a narrative point&click game called Mind Your Stay. We started before AI was a thing, and we’re still going. Real people are working on this game, writing its story and dialogue, drawing its assets, composing its music etc. We want to give players an experience, and I think this is the only way to deliver it.',
+      },
+      {
+        type: 'p',
+        text: 'So, you can follow Massive Dreamers on social media if this sounds interesting to you.',
+      },
+      { type: 'button', label: 'Follow Massive Dreamers', to: '/links' },
+      { type: 'p', text: 'Thanks for your time, and happy gaming.' },
+    ],
+  },
   {
     id: 'code-architecture-of-mind-your-stay',
     title: 'How I built the code architecture of Mind Your Stay',
